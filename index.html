@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4KING SOLUCK</title>
+  <meta name="description" content="Join our FiveM server. Live players, connect button, rules, and Discord." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2e0e6f5f2.js" crossorigin="anonymous"></script>
+  <style>
+    :root{ --brand:#ee2281; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial; }
+    /* subtle animated gradient */
+    .gradient-bg {
+      background: radial-gradient(75% 100% at 10% 0%, rgba(238, 34, 238, 0.15), transparent 60%),
+                  radial-gradient(70% 90% at 90% 10%, rgba(246, 59, 146, 0.12), transparent 60%),
+                  radial-gradient(60% 80% at 50% 100%, rgba(238, 34, 238, 0.15), transparent 60%);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 gradient-bg">
+
+  <!-- Config (edit these!) -->
+  <script>
+    const SERVER_NAME   = "4KING SOLUCK";        // Shown in hero
+    const DIRECT_IP     = "https://www.roblox.com/games/72961671466778/4KING-SOLUCK";     // Your server IP:PORT
+    const ENDPOINT_ID   = "abcd12";                 // cfx.re endpoint id (from your server page URL)
+    const DISCORD_INVITE= "https://discord.gg/fXfwSNJYE8";
+    const SERVER_LOGO   = "https://i.postimg.cc/MTM1S2Xv/1305-76-EFC64.png"; // Replace with your logo URL
+  </script>
+
+  <!-- Nav -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-slate-950/60 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <img id="logo" class="w-9 h-9 rounded-xl ring-1 ring-white/10" alt="logo" />
+        <span class="font-semibold tracking-wide" id="brand">SERVER</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-slate-300">
+        <a href="#about" class="hover:text-white">About</a>
+        <a href="#status" class="hover:text-white">Status</a>
+        <a href="#rules" class="hover:text-white">Rules</a>
+        <a href="#join" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 ring-1 ring-cyan-400/30 hover:bg-cyan-500/30">Join</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 opacity-30" style="background:url('https://i.postimg.cc/TYZxqhyK/image.png') center/cover no-repeat;"></div>
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+          Welcome to <span class="text-cyan-400" id="titleName">4KING SOLUCK</span>
+        </h1>
+        <p class="mt-4 text-lg text-slate-300">Serious RP • Optimized performance • Active staff • Weekly events.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button id="connectBtn" class="px-5 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold shadow-lg shadow-cyan-500/20">
+            <i class="fa-solid fa-plug-circle-bolt mr-2"></i> Connect To Roblox
+          </button>
+          <button id="copyIpBtn" class="px-5 py-3 rounded-2xl ring-1 ring-white/10 hover:ring-white/40">
+            <i class="fa-regular fa-copy mr-2"></i> Copy URL: <span id="ipLabel" class="font-mono"></span>
+          </button>
+          <a id="discordBtn" href="#" target="_blank" class="px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-semibold shadow-lg shadow-indigo-500/20">
+            <i class="fa-brands fa-discord mr-2"></i> Join Discord
+          </a>
+        </div>
+        <div class="mt-6 text-sm text-slate-400">Need help connecting? Open Roblox first, then click <span class="text-slate-200">Connect</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Features -->
+  <section id="about" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-white/5 ring-1 ring-white/10">
+        <h3 class="font-semibold text-xl">Optimized & Stable</h3>
+        <p class="mt-2 text-slate-300">Low latency, tuned resources, and frequent updates ensure smooth gameplay for everyone.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/5 ring-1 ring-white/10">
+        <h3 class="font-semibold text-xl">Balanced Economy</h3>
+        <p class="mt-2 text-slate-300">Jobs, businesses, and fair progression — grind or roleplay your way to the top.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/5 ring-1 ring-white/10">
+        <h3 class="font-semibold text-xl">Active Staff</h3>
+        <p class="mt-2 text-slate-300">Friendly moderators online daily to keep the city safe and fun.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Status -->
+  <section id="status" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <div>
+          <h3 class="text-2xl font-bold">Server Status</h3>
+          <p class="text-slate-300">Live player count updates every 30s (requires correct Endpoint ID).</p>
+        </div>
+        <div class="text-right">
+          <div class="text-4xl font-extrabold" id="playerCount">--/--</div>
+          <div class="text-slate-400 text-sm" id="statusText">Fetching…</div>
+        </div>
+      </div>
+      <div class="mt-4 grid sm:grid-cols-3 gap-3">
+        <div class="p-4 rounded-xl bg-slate-900/60 ring-1 ring-white/10"><div class="text-sm text-slate-400">Queue</div><div class="text-xl font-semibold" id="queue">--</div></div>
+        <div class="p-4 rounded-xl bg-slate-900/60 ring-1 ring-white/10"><div class="text-sm text-slate-400">Uptime</div><div class="text-xl font-semibold" id="uptime">--</div></div>
+        <div class="p-4 rounded-xl bg-slate-900/60 ring-1 ring-white/10"><div class="text-sm text-slate-400">Last Check</div><div class="text-xl font-semibold" id="lastCheck">--</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section id="rules" class="max-w-6xl mx-auto px-4 py-16">
+    <h3 class="text-2xl font-bold mb-4">Rules</h3>
+    <ol class="list-decimal ml-6 space-y-2 text-slate-300">
+      <li>No cheating, exploiting, or use of third‑party tools.</li>
+      <li>Respect all players and staff. No harassment or hate speech.</li>
+      <li>Follow RP rules: value life, no powergaming, no metagaming.</li>
+      <li>No RDM/VDM. Follow escalation and scene etiquette.</li>
+      <li>Keep character names and behavior realistic.</li>
+    </ol>
+  </section>
+
+  <!-- Join CTA -->
+  <section id="join" class="max-w-6xl mx-auto px-4 pb-20">
+    <div class="rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-indigo-500/20 p-8 ring-1 ring-white/10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-3xl font-extrabold">Ready to play?</h3>
+          <p class="text-slate-200">Click connect or add our URL to your favorites in Roblox.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- <button id="connectBtn2" class="px-5 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold">
+            <i class="fa-solid fa-plug-circle-bolt mr-2"></i> Connect Now
+          </button> -->
+          <a id="howTo" href="#how" class="px-5 py-3 rounded-2xl ring-1 ring-white/10 hover:ring-white/40">How to join</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-400 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>© <span id="year"></span> <span id="footerBrand">4KING SOLUCK</span>. All rights reserved.</div>
+      <div class="flex items-center gap-4">
+        <a id="footerDiscord" href="#" target="_blank" class="hover:text-white"><i class="fa-brands fa-discord"></i> Discord</a>
+        <a href="#status" class="hover:text-white"><i class="fa-solid fa-signal"></i> Status</a>
+        <a href="#rules" class="hover:text-white"><i class="fa-solid fa-scale-balanced"></i> Rules</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Apply config to UI
+    document.getElementById('titleName').textContent = SERVER_NAME;
+    document.getElementById('brand').textContent = SERVER_NAME;
+    document.getElementById('footerBrand').textContent = SERVER_NAME;
+    document.getElementById('ipLabel').textContent = DIRECT_IP;
+    document.getElementById('discordBtn').href = DISCORD_INVITE;
+    document.getElementById('footerDiscord').href = DISCORD_INVITE;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('logo').src = SERVER_LOGO;
+
+    function connect() {
+      // Open FiveM connect protocol
+      window.location.href = `roblox://placeId=72961671466778`;
+    }
+    document.getElementById('connectBtn').addEventListener('click', connect);
+    document.getElementById('connectBtn2').addEventListener('click', connect);
+
+    document.getElementById('copyIpBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(DIRECT_IP);
+        const btn = document.getElementById('copyIpBtn');
+        const backup = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Copied!';
+        setTimeout(()=> btn.innerHTML = backup, 1500);
+      } catch(e) { alert('Copy failed. IP: '+DIRECT_IP); }
+    });
+
+    // Simple uptime formatter
+    function formatDuration(sec){
+      if(!sec && sec !== 0) return '--';
+      const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60);
+      return `${h}h ${m}m`;
+    }
+
+    // Fetch status from cfx.re servers API
+    async function fetchStatus(){
+      const statusText = document.getElementById('statusText');
+      const playerCount = document.getElementById('playerCount');
+      const queue = document.getElementById('queue');
+      const uptime = document.getElementById('uptime');
+      const lastCheck = document.getElementById('lastCheck');
+
+      if(!ENDPOINT_ID){
+        statusText.textContent = 'Set ENDPOINT_ID for live stats';
+        return;
+      }
+
+      try {
+        statusText.textContent = 'Fetching…';
+        const res = await fetch(`https://servers-frontend.fivem.net/api/servers/single/${ENDPOINT_ID}`);
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        const data = await res.json();
+        const d = data && data.Data ? data.Data : null;
+        if(!d){ throw new Error('No Data'); }
+
+        const playersNow = d.players ? d.players.length : 0;
+        const maxPlayers = d.sv_maxclients ?? d.vars?.sv_maxClients ?? 0;
+        playerCount.textContent = `${playersNow}/${maxPlayers || '--'}`;
+        statusText.textContent = d.hostname || 'Online';
+        queue.textContent = d.queueLength ?? (d.vars?.sv_queueLength ?? '--');
+        uptime.textContent = formatDuration(d.uptime ?? d.vars?.uptime);
+        lastCheck.textContent = new Date().toLocaleTimeString();
+      } catch (err) {
+        statusText.textContent = 'Offline or unreachable';
+        playerCount.textContent = '--/--';
+        queue.textContent = '--';
+        uptime.textContent = '--';
+        lastCheck.textContent = new Date().toLocaleTimeString();
+        console.warn('Status fetch error:', err);
+      }
+    }
+
+    fetchStatus();
+    setInterval(fetchStatus, 30_000);
+  </script>
+</body>
+</html>
